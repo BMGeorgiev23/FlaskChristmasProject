@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Подаръци | Коледната работилница{% endblock %}
+
+{% block content %}
+    <h1>Каталог с подаръци</h1>
+
+    <form class="catalog-filter" method="get" action="{{ url_for('gifts.list_gifts') }}">
+        <label for="category">Вид подарък</label>
+        <select id="category" name="category">
+            <option value="">Всички видове</option>
+            {% for category in categories %}
+                <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Филтрирай</button>
+    </form>
+
+    {% if gifts %}
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Име</th>
+                        <th scope="col">Вид</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Изработка (часове)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for gift in gifts %}
+                        <tr>
+                            <td>{{ gift.name }}</td>
+                            <td>{{ gift.category }}</td>
+                            <td>{{ gift.price }}</td>
+                            <td>{{ gift.production_hours }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% elif selected_category %}
+        <p class="empty-state">Няма подаръци за избрания вид.</p>
+    {% else %}
+        <p class="empty-state">Все още няма подаръци в каталога.</p>
+    {% endif %}
+{% endblock %}

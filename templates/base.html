@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Работилницата на Дядо Коледа{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="{{ url_for('main.index') }}">Коледната работилница</a>
+            <nav aria-label="Главно меню">
+                <a href="{{ url_for('main.index') }}"
+                   {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %}>Начало</a>
+                <a href="{{ url_for('gifts.list_gifts') }}"
+                   {% if request.blueprint == 'gifts' %}aria-current="page"{% endif %}>Подаръци</a>
+                <a href="{{ url_for('children.list_children') }}"
+                   {% if request.blueprint == 'children' %}aria-current="page"{% endif %}>Деца</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="notice notice-{{ category }}"
+               role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

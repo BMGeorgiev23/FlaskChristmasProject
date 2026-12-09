@@ -1,3 +1,4 @@
+from datetime import date
 from threading import Lock
 
 from models.child import Child
@@ -9,6 +10,36 @@ class Workshop:
         self.__storage = storage
         self.__lock = Lock()
         self.children, self.gifts = storage.load()
+
+    @staticmethod
+    def days_until_christmas(today=None):
+        if today is None:
+            today = date.today()
+
+        christmas = date(today.year, 12, 25)
+        if today > christmas:
+            christmas = date(today.year + 1, 12, 25)
+
+        return (christmas - today).days
+
+    @property
+    def gift_categories(self):
+        return list(GIFT_TYPES)
+
+    def gift_catalog(self, category=None):
+        rows = []
+        for gift in self.gifts:
+            gift_category = gift.category()
+            if category and gift_category != category:
+                continue
+
+            rows.append({
+                "name": gift.name,
+                "category": gift_category,
+                "price": gift.price,
+                "production_hours": gift.production_time(),
+            })
+        return rows
 
     def add_child(self, name, age, city):
         with self.__lock:

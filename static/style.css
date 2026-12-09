@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f8f5ed;
+    color: #242d26;
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.container {
+    width: calc(100% - 2rem);
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.site-header {
+    background: #1d392c;
+    border-bottom: 3px solid #a34a3d;
+    color: #fffaf0;
+}
+
+.header-content,
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.header-content {
+    justify-content: space-between;
+    padding: 0.8rem 0;
+}
+
+.site-header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: #e6c690;
+    text-underline-offset: 0.3em;
+}
+
+.brand {
+    font: bold 1.25rem Georgia, serif;
+}
+
+.page-content {
+    padding: 2rem 0 3rem;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    color: #1d392c;
+    font: bold clamp(1.9rem, 5vw, 2.8rem)/1.15 Georgia, serif;
+}
+
+.welcome {
+    padding: clamp(1rem, 4vw, 2rem);
+    background: #fffdf8;
+    border: 1px solid #ddd5c7;
+}
+
+.countdown {
+    margin: 1.5rem 0 0;
+    padding-left: 0.85rem;
+    border-left: 3px solid #a34a3d;
+    color: #7a352a;
+    font-size: 1.2rem;
+}
+
+.catalog-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+select,
+button {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #867968;
+    border-radius: 0.25rem;
+    background: #fffdf8;
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    border-color: #1d392c;
+    background: #1d392c;
+    color: #fffaf0;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2b523f;
+}
+
+:focus-visible {
+    outline: 2px solid #a34a3d;
+    outline-offset: 3px;
+}
+
+.site-header :focus-visible {
+    outline-color: #e6c690;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf8;
+}
+
+th,
+td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid #ddd5c7;
+    text-align: left;
+}
+
+th {
+    background: #e8eee8;
+    color: #1d392c;
+}
+
+.empty-state,
+.notice {
+    padding: 0.65rem 0.85rem;
+    border-left: 3px solid #867968;
+    background: #fffdf8;
+}
+
+.notice-success {
+    border-color: #326844;
+    background: #e8eee8;
+}
+
+.notice-error {
+    border-color: #a34a3d;
+    background: #f8e9e4;
+}
