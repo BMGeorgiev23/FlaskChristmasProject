@@ -2,14 +2,25 @@
 
 {% block content %}
     <section class="welcome">
-        <h1>Работилницата на Дядо Коледа</h1>
-        <p>Добре дошли! Тук елфите подготвят подаръците за Коледа.</p>
-        <p class="countdown">
-            {% if days_until_christmas == 1 %}
-                До Коледа остава <strong>1 ден</strong>.
-            {% else %}
-                До Коледа остават <strong>{{ days_until_christmas }} дни</strong>.
-            {% endif %}
-        </p>
+        <div class="welcome-copy">
+            <p class="countdown">
+                {% if days_until_christmas == 1 %}
+                    До Коледа остава <strong>1 ден</strong>.
+                {% else %}
+                    До Коледа остават <strong>{{ days_until_christmas }} дни</strong>.
+                {% endif %}
+            </p>
+            <h1>Работилницата <span>на Дядо Коледа</span></h1>
+            <p class="welcome-text">Добре дошли! Тук елфите подготвят подаръците за Коледа.</p>
+            <div class="form-actions">
+                <a class="button-link" href="{{ url_for('gifts.new_gift') }}">Добави подарък</a>
+                <a class="button-link button-secondary" href="{{ url_for('children.new_child') }}">Добави дете</a>
+            </div>
+        </div>
+
+        <figure class="welcome-photo">
+            <img src="{{ url_for('static', filename='workshop.webp') }}" width="1200" height="900"
+                 alt="Дървено конче, писмо и опакован подарък върху работна маса">
+        </figure>
     </section>
 {% endblock %}

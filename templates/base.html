@@ -7,9 +7,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#content">Към съдържанието</a>
     <header class="site-header">
         <div class="container header-content">
-            <a class="brand" href="{{ url_for('main.index') }}">Коледната работилница</a>
+            <a class="brand" href="{{ url_for('main.index') }}">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                Коледната работилница
+            </a>
             <nav aria-label="Главно меню">
                 <a href="{{ url_for('main.index') }}"
                    {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %}>Начало</a>
@@ -23,7 +27,7 @@
         </div>
     </header>
 
-    <main class="container page-content">
+    <main id="content" class="container page-content">
         {% for category, message in get_flashed_messages(with_categories=true) %}
             <p class="notice notice-{{ category }}"
                role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
