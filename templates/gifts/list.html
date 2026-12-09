@@ -2,7 +2,10 @@
 {% block title %}Подаръци | Коледната работилница{% endblock %}
 
 {% block content %}
-    <h1>Каталог с подаръци</h1>
+    <div class="page-heading">
+        <h1>Каталог с подаръци</h1>
+        <a class="button-link" href="{{ url_for('gifts.new_gift') }}">Добави подарък</a>
+    </div>
 
     <form class="catalog-filter" method="get" action="{{ url_for('gifts.list_gifts') }}">
         <label for="category">Вид подарък</label>

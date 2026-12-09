@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Добави подарък | Коледната работилница{% endblock %}
+
+{% block content %}
+    <h1>Добави подарък</h1>
+
+    <form class="record-form" method="post" action="{{ url_for('gifts.new_gift') }}">
+        <div class="form-field">
+            <label for="category">Вид подарък</label>
+            <select id="category" name="category" required>
+                <option value="">Избери вид</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if form.get('category') == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="name">Име</label>
+            <input id="name" name="name" type="text" value="{{ form.get('name', '') }}" required>
+        </div>
+        <div class="form-field">
+            <label for="price">Цена</label>
+            <input id="price" name="price" type="number" min="0" step="any"
+                   value="{{ form.get('price', '') }}" required>
+        </div>
+
+        <noscript><p>Попълнете полето за избрания вид подарък.</p></noscript>
+        <div class="form-field" data-gift-category="Играчка">
+            <label for="min_age">Минимална възраст за играчката</label>
+            <input id="min_age" name="min_age" type="number" min="0"
+                   value="{{ form.get('min_age', '') }}">
+        </div>
+        <div class="form-field" data-gift-category="Книга">
+            <label for="pages">Брой страници на книгата</label>
+            <input id="pages" name="pages" type="number" min="1" value="{{ form.get('pages', '') }}">
+        </div>
+        <div class="form-field" data-gift-category="Сладкиш">
+            <label for="weight_g">Тегло на сладкиша (г)</label>
+            <input id="weight_g" name="weight_g" type="number" min="0" step="any"
+                   value="{{ form.get('weight_g', '') }}">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Запиши подаръка</button>
+            <a href="{{ url_for('gifts.list_gifts') }}">Към каталога</a>
+        </div>
+    </form>
+    <script src="{{ url_for('static', filename='gift_form.js') }}" defer></script>
+{% endblock %}

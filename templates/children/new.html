@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Добави дете | Коледната работилница{% endblock %}
+
+{% block content %}
+    <h1>Добави дете</h1>
+
+    <form class="record-form" method="post" action="{{ url_for('children.new_child') }}">
+        <div class="form-field">
+            <label for="name">Име</label>
+            <input id="name" name="name" type="text" value="{{ form.get('name', '') }}" required>
+        </div>
+        <div class="form-field">
+            <label for="age">Възраст (от 1 до 14 години)</label>
+            <input id="age" name="age" type="number" min="1" max="14"
+                   value="{{ form.get('age', '') }}" required>
+        </div>
+        <div class="form-field">
+            <label for="city">Град</label>
+            <input id="city" name="city" type="text" value="{{ form.get('city', '') }}">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Запиши детето</button>
+            <a href="{{ url_for('children.list_children') }}">Към списъка</a>
+        </div>
+    </form>
+{% endblock %}

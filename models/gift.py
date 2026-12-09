@@ -3,6 +3,10 @@ from abc import ABC, abstractmethod
 
 class Gift(ABC):
     def __init__(self, gift_id, name, price):
+        name = name.strip()
+        if not name:
+            raise ValueError("Въведете име на подаръка.")
+
         self.id = gift_id
         self.name = name
         self.price = price
@@ -44,6 +48,8 @@ class Gift(ABC):
 class Toy(Gift):
     def __init__(self, gift_id, name, price, min_age):
         super().__init__(gift_id, name, price)
+        if not isinstance(min_age, int) or min_age < 0:
+            raise ValueError("Минималната възраст трябва да е 0 или повече.")
         self.min_age = min_age
 
     def category(self):
@@ -61,6 +67,8 @@ class Toy(Gift):
 class Book(Gift):
     def __init__(self, gift_id, name, price, pages):
         super().__init__(gift_id, name, price)
+        if not isinstance(pages, int) or pages < 1:
+            raise ValueError("Въведете поне една страница за книгата.")
         self.pages = pages
 
     def category(self):
@@ -78,6 +86,9 @@ class Book(Gift):
 class Sweet(Gift):
     def __init__(self, gift_id, name, price, weight_g):
         super().__init__(gift_id, name, price)
+        is_number = isinstance(weight_g, (int, float))
+        if not is_number or not 0 < weight_g < float("inf"):
+            raise ValueError("Теглото трябва да е положително число.")
         self.weight_g = weight_g
 
     def category(self):
