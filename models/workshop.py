@@ -42,6 +42,22 @@ class Workshop:
             })
         return rows
 
+    def letter_choices(self, child, selected_ids=None):
+        if selected_ids is None:
+            selected_ids = [gift.id for gift in child.wishes]
+
+        choices = []
+        for gift in self.gifts:
+            choices.append({
+                "id": gift.id,
+                "name": gift.name,
+                "category": gift.category(),
+                "selected": gift.id in selected_ids,
+                "allowed": child.can_wish_for(gift),
+                "min_age": getattr(gift, "min_age", 0),
+            })
+        return choices
+
     def add_child(self, name, age, city):
         with self.__lock:
             child_id = self._next_id(self.children)
@@ -90,13 +106,37 @@ class Workshop:
             # Keep the current score until the new score is saved.
             updated_child = copy(child)
             change_score(updated_child)
-            children = [
-                updated_child if item is child else item
-                for item in self.children
-            ]
-            self.__storage.save(children, self.gifts)
+            self._save_updated_child(child, updated_child)
             change_score(child)
             return child
+
+    def write_letter(self, child_id, gift_ids):
+        with self.__lock:
+            child = self.find_child(child_id)
+            if child is None:
+                return None
+
+            if len(gift_ids) != len(set(gift_ids)):
+                raise ValueError("Изберете всеки подарък само веднъж.")
+
+            gifts = []
+            for gift_id in gift_ids:
+                gift = self.find_gift(gift_id)
+                if gift is None:
+                    raise ValueError("Изберете подаръци от каталога.")
+                gifts.append(gift)
+
+            updated_child = copy(child)
+            updated_child.replace_wishes(gifts)
+            self._save_updated_child(child, updated_child)
+            child.replace_wishes(gifts)
+            return child
+
+    def _save_updated_child(self, child, updated_child):
+        children = [
+            updated_child if item is child else item for item in self.children
+        ]
+        self.__storage.save(children, self.gifts)
 
     @staticmethod
     def _next_id(items):

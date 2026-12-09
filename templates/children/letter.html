@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Писмо до Дядо Коледа | Коледната работилница{% endblock %}
+
+{% block content %}
+    <a class="back-link" href="{{ url_for('children.detail', child_id=child.id) }}">Към профила</a>
+    <h1>Писмо до Дядо Коледа</h1>
+    <p>За {{ child.name }}</p>
+
+    {% if choices %}
+        <form class="record-form" method="post" action="{{ url_for('children.letter', child_id=child.id) }}">
+            <fieldset class="letter-options">
+                <legend>Избери до {{ child.MAX_WISHES }} подаръка</legend>
+                {% for choice in choices %}
+                    <label class="letter-choice">
+                        <input type="checkbox" name="gift_ids" value="{{ choice.id }}"
+                               {% if choice.selected and choice.allowed %}checked{% endif %}
+                               {% if not choice.allowed %}disabled{% endif %}>
+                        <span>
+                            <strong>{{ choice.name }}</strong>
+                            <small>
+                                {{ choice.category }}
+                                {% if not choice.allowed %} · От {{ choice.min_age }} г.{% endif %}
+                            </small>
+                        </span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+            <div class="form-actions">
+                <button type="submit">Запиши писмото</button>
+            </div>
+        </form>
+    {% else %}
+        <p class="empty-state">Все още няма подаръци в каталога.</p>
+    {% endif %}
+{% endblock %}

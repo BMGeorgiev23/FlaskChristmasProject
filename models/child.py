@@ -41,17 +41,28 @@ class Child:
     def add_bad_deed(self):
         self.__behavior -= 1
 
+    def can_wish_for(self, gift):
+        return self.age >= getattr(gift, "min_age", 0)
+
     def add_wish(self, gift):
-        if len(self.__wishes) >= self.MAX_WISHES:
+        self._validate_wish(gift, len(self.__wishes))
+        self.__wishes.append(gift)
+
+    def replace_wishes(self, gifts):
+        new_wishes = []
+        for gift in gifts:
+            self._validate_wish(gift, len(new_wishes))
+            new_wishes.append(gift)
+        self.__wishes = new_wishes
+
+    def _validate_wish(self, gift, wish_count):
+        if wish_count >= self.MAX_WISHES:
             raise ValueError("Можете да изберете най-много 3 подаръка.")
 
-        min_age = getattr(gift, "min_age", 0)
-        if self.age < min_age:
+        if not self.can_wish_for(gift):
             raise ValueError(
-                f"{gift.name} е за деца на {min_age} или повече години."
+                f"{gift.name} е за деца на {gift.min_age} или повече години."
             )
-
-        self.__wishes.append(gift)
 
     def to_dict(self):
         return {
