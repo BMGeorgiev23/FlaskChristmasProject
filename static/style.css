@@ -171,7 +171,8 @@ main a:not(.button-link) {
     margin-bottom: 0.75rem;
 }
 
-.child-details {
+.child-details,
+.report-totals {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
     gap: 1rem;
@@ -181,12 +182,14 @@ main a:not(.button-link) {
     background: #fffdf8;
 }
 
-.child-details dd {
+.child-details dd,
+.report-totals dd {
     margin: 0;
     font-weight: 600;
 }
 
-.wish-list {
+.wish-list,
+.report-section {
     margin-top: 2rem;
 }
 
@@ -199,10 +202,15 @@ main a:not(.button-link) {
     margin-bottom: 0.75rem;
 }
 
-.wish-list h2 {
+.wish-list h2,
+.report-section h2 {
     margin: 0;
     color: #1d392c;
     font: bold 1.45rem/1.2 Georgia, serif;
+}
+
+.report-section h2 {
+    margin-bottom: 0.75rem;
 }
 
 .letter-options {

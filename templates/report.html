@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Отчет | Коледната работилница{% endblock %}
+
+{% block content %}
+    <h1>Отчет на работилницата</h1>
+
+    <dl class="report-totals">
+        <div>
+            <dt>Общо време за изработка</dt>
+            <dd>{{ report.total_hours }} ч.</dd>
+        </div>
+        <div>
+            <dt>Обща стойност</dt>
+            <dd>{{ report.total_price }}</dd>
+        </div>
+    </dl>
+
+    <section class="report-section">
+        <h2>Подаръци по вид</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Вид</th>
+                        <th scope="col">Брой</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category, count in report.by_category.items() %}
+                        <tr>
+                            <td>{{ category }}</td>
+                            <td>{{ count }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    {% for heading, children in [('Добри деца', report.nice), ('Лоши деца', report.naughty)] %}
+        <section class="report-section">
+            <h2>{{ heading }}</h2>
+            {% if children %}
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Име</th>
+                                <th scope="col">Подаръци за изработка</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for child in children %}
+                                <tr>
+                                    <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
+                                    <td>
+                                        {% for gift in report.gifts_by_child[child.id] %}
+                                            {{ gift.name }}{% if not loop.last %}, {% endif %}
+                                        {% else %}
+                                            Няма записани желания
+                                        {% endfor %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-state">Няма деца в тази група.</p>
+            {% endif %}
+        </section>
+    {% endfor %}
+{% endblock %}

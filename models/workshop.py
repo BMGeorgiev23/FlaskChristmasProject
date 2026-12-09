@@ -1,9 +1,10 @@
 from copy import copy
 from datetime import date
+from decimal import Decimal
 from threading import Lock
 
 from models.child import Child
-from models.gift import GIFT_TYPES
+from models.gift import GIFT_TYPES, Coal
 
 
 class Workshop:
@@ -131,6 +132,48 @@ class Workshop:
             self._save_updated_child(child, updated_child)
             child.replace_wishes(gifts)
             return child
+
+    def gifts_for(self, child):
+        if child.is_nice:
+            return child.wishes
+        return [Coal()]
+
+    def report(self):
+        nice = []
+        naughty = []
+        gifts_by_child = {}
+        assigned_gifts = []
+
+        with self.__lock:
+            for child in self.children:
+                if child.is_nice:
+                    nice.append(child)
+                else:
+                    naughty.append(child)
+
+                gifts = self.gifts_for(child)
+                gifts_by_child[child.id] = gifts
+                assigned_gifts.extend(gifts)
+
+        by_category = dict.fromkeys(self.gift_categories, 0)
+        by_category[Coal().category()] = 0
+        total_hours = Decimal(0)
+        total_price = Decimal(0)
+
+        for gift in assigned_gifts:
+            category = gift.category()
+            by_category[category] = by_category.get(category, 0) + 1
+            total_hours += Decimal(str(gift.production_time()))
+            total_price += Decimal(str(gift.price))
+
+        return {
+            "nice": nice,
+            "naughty": naughty,
+            "gifts_by_child": gifts_by_child,
+            "total_hours": total_hours,
+            "total_price": total_price,
+            "by_category": by_category,
+        }
 
     def _save_updated_child(self, child, updated_child):
         children = [

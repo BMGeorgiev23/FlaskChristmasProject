@@ -17,6 +17,8 @@
                    {% if request.blueprint == 'gifts' %}aria-current="page"{% endif %}>Подаръци</a>
                 <a href="{{ url_for('children.list_children') }}"
                    {% if request.blueprint == 'children' %}aria-current="page"{% endif %}>Деца</a>
+                <a href="{{ url_for('main.report') }}"
+                   {% if request.endpoint == 'main.report' %}aria-current="page"{% endif %}>Отчет</a>
             </nav>
         </div>
     </header>

@@ -11,3 +11,8 @@ def index():
     return render_template(
         "index.html", days_until_christmas=workshop.days_until_christmas()
     )
+
+
+@main_bp.get("/report")
+def report():
+    return render_template("report.html", report=workshop.report())
