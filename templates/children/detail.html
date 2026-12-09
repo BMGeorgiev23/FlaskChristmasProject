@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ child.name }} | Коледната работилница{% endblock %}
+
+{% block content %}
+    <a class="back-link" href="{{ url_for('children.list_children') }}">Към списъка с деца</a>
+    <h1>{{ child.name }}</h1>
+
+    <dl class="child-details">
+        <div>
+            <dt>Възраст</dt>
+            <dd>{{ child.age }} г.</dd>
+        </div>
+        <div>
+            <dt>Град</dt>
+            <dd>{{ child.city or '—' }}</dd>
+        </div>
+        <div>
+            <dt>Точки за поведение</dt>
+            <dd>{{ child.behavior }}</dd>
+        </div>
+        <div>
+            <dt>Поведение</dt>
+            <dd>{% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}</dd>
+        </div>
+    </dl>
+
+    <form class="form-actions" method="post" action="{{ url_for('children.deed', child_id=child.id) }}">
+        <button type="submit" name="type" value="good">Добро дело</button>
+        <button class="button-secondary" type="submit" name="type" value="bad">Лошо дело</button>
+    </form>
+
+    <section class="wish-list">
+        <h2>Желания</h2>
+        {% if child.wishes %}
+            <ul>
+                {% for gift in child.wishes %}
+                    <li>{{ gift.describe() }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-state">Все още няма желания.</p>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -131,6 +131,15 @@ button:hover,
     background: #2b523f;
 }
 
+.button-secondary {
+    color: #1d392c;
+    background: #fffdf8;
+}
+
+.button-secondary:hover {
+    background: #e8eee8;
+}
+
 .record-form {
     max-width: 32rem;
     padding: clamp(1rem, 4vw, 1.5rem);
@@ -152,9 +161,39 @@ button:hover,
     width: 100%;
 }
 
-.form-actions a {
+main a:not(.button-link) {
     color: #1d392c;
     text-underline-offset: 0.2em;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+}
+
+.child-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid #ddd5c7;
+    background: #fffdf8;
+}
+
+.child-details dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.wish-list {
+    margin-top: 2rem;
+}
+
+.wish-list h2 {
+    margin: 0 0 0.75rem;
+    color: #1d392c;
+    font: bold 1.45rem/1.2 Georgia, serif;
 }
 
 :focus-visible {

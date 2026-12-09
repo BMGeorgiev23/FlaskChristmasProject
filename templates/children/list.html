@@ -21,7 +21,7 @@
                 <tbody>
                     {% for child in children %}
                         <tr>
-                            <td>{{ child.name }}</td>
+                            <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
                             <td>{{ child.age }} г.</td>
                             <td>{{ child.city }}</td>
                             <td>{% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}</td>
