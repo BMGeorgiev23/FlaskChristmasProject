@@ -1,0 +1,47 @@
+from threading import Lock
+
+from models.child import Child
+from models.gift import GIFT_TYPES
+
+
+class Workshop:
+    def __init__(self, storage):
+        self.__storage = storage
+        self.__lock = Lock()
+        self.children, self.gifts = storage.load()
+
+    def add_child(self, name, age, city):
+        with self.__lock:
+            child_id = self._next_id(self.children)
+            child = Child(child_id, name, age, city)
+            self.__storage.save(self.children + [child], self.gifts)
+            self.children.append(child)
+            return child
+
+    def add_gift(self, category, name, price, **details):
+        gift_class = GIFT_TYPES.get(category)
+        if gift_class is None:
+            raise ValueError("Изберете вид подарък от каталога.")
+
+        with self.__lock:
+            gift_id = self._next_id(self.gifts)
+            gift = gift_class(gift_id, name, price, **details)
+            self.__storage.save(self.children, self.gifts + [gift])
+            self.gifts.append(gift)
+            return gift
+
+    def find_child(self, child_id):
+        for child in self.children:
+            if child.id == child_id:
+                return child
+        return None
+
+    def find_gift(self, gift_id):
+        for gift in self.gifts:
+            if gift.id == gift_id:
+                return gift
+        return None
+
+    @staticmethod
+    def _next_id(items):
+        return max((item.id for item in items), default=0) + 1

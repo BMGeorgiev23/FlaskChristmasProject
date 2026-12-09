@@ -101,3 +101,10 @@ class Coal(Gift):
 
     def production_time(self):
         return 0.1
+
+
+GIFT_TYPES = {
+    "Играчка": Toy,
+    "Книга": Book,
+    "Сладкиш": Sweet,
+}
