@@ -41,4 +41,12 @@ Flask приложение за каталог с подаръци, списък
 
 > Use case: illustration-story. A compact, isolated spot drawing for a Bulgarian Christmas workshop website: a small twine-tied parcel and a blank folded envelope with a single rust-red wax seal, beside a bent sprig of spruce. Render it as a hand-drawn ink-and-pencil illustration in a vintage craft notebook, with dark pine-green lines, visible variation in pen pressure, crosshatching on folds and needles, restrained rust accent on the seal only. Clear silhouettes, loose unruled edges, no photographic texture or pixel grain. Vertical-ish three-quarter arrangement with generous open spaces between the strokes. True transparent background. No text, letters, labels, frame, people, cartoon faces, glitter, shadows on a background, or watermark. Intended as a modest decorative accent beside utilitarian Bulgarian UI text.
 
+Декоративните клонки в полетата са в `static/winter_sprig.webp`, създадени с вградения ImageGen.
+
+> Use case: illustration-story. One isolated botanical corner ornament for the margins of a Bulgarian Christmas workshop website. Draw two loosely crossing spruce tips with a small cluster of red rowan berries and a fine curling thread. Hand-inked antique botanical engraving, dark evergreen strokes with slightly uneven pen pressure, a little ochre in the twig, and restrained brick red in the berries. Airy asymmetrical arrangement that curves like a narrow L from upper right inward, with distinct small needles and no filled mass. True transparent background. No text, numbers, border, photograph, people, shading on a background, watermark, glitter, or frame. Intended as a quiet paper-margin ornament.
+
+Зимните покриви на началната страница са в `static/winter_village.webp`, създадени с вградения ImageGen.
+
+> Use case: illustration-story. A very wide, low decorative engraving of a little Bulgarian mountain village on a winter night. A handful of snow-covered Revival-era houses, sloping roofs and chimneys, one fir or two, simple sloping snow lines. The shapes form a sparse horizontal strip, roughly four times wider than tall, like the lower margin of a vintage Christmas postcard. Fine warm gold and pale ivory ink strokes with a hand-cut woodblock character, open interiors and sparse hatching, intended to be readable over deep forest green. True transparent background. No filled sky, no large moon, no text, no frame, no people, no 3D, no photographic texture, no watermark, no hard white halo. A quiet ornamental silhouette rather than a full scene.
+
 </details>

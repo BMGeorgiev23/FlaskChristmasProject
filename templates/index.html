@@ -13,13 +13,15 @@
             <h1>Работилницата <em>на Дядо Коледа</em></h1>
             <p class="welcome-text">Добре дошли! Прегледай писмата и подготви подаръците за Коледа.</p>
             <div class="form-actions">
-                <a class="button-link" href="{{ url_for('gifts.new_gift') }}">Добави подарък</a>
+                <a class="button-link art-button art-gift" href="{{ url_for('gifts.new_gift') }}">Добави подарък</a>
                 <a class="button-link button-secondary" href="{{ url_for('children.new_child') }}">Добави дете</a>
             </div>
         </div>
 
-        <img class="welcome-drawing" src="{{ url_for('static', filename='workshop_drawing.webp') }}"
-             width="630" height="640" alt="">
+        <div class="welcome-art" aria-hidden="true">
+            <img class="welcome-drawing" src="{{ url_for('static', filename='workshop_drawing.webp') }}"
+                 width="630" height="640" alt="">
+        </div>
     </section>
 
     <section class="workshop-summary" aria-labelledby="summary-title">
