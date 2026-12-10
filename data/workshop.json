@@ -1,4 +1,138 @@
 {
-  "gifts": [],
-  "children": []
+  "gifts": [
+    {
+      "id": 1,
+      "name": "TEST",
+      "price": 4.8,
+      "category": "Играчка",
+      "min_age": 15
+    },
+    {
+      "id": 2,
+      "name": "Дървено конче",
+      "price": 18.5,
+      "category": "Играчка",
+      "min_age": 4
+    },
+    {
+      "id": 3,
+      "name": "Влакче от дърво",
+      "price": 26,
+      "category": "Играчка",
+      "min_age": 6
+    },
+    {
+      "id": 4,
+      "name": "Комплект за строене",
+      "price": 32,
+      "category": "Играчка",
+      "min_age": 9
+    },
+    {
+      "id": 5,
+      "name": "Зимни приказки",
+      "price": 14.5,
+      "category": "Книга",
+      "pages": 120
+    },
+    {
+      "id": 6,
+      "name": "Тайните на северния вятър",
+      "price": 17.2,
+      "category": "Книга",
+      "pages": 220
+    },
+    {
+      "id": 7,
+      "name": "Писма до Дядо Коледа",
+      "price": 11.8,
+      "category": "Книга",
+      "pages": 72
+    },
+    {
+      "id": 8,
+      "name": "Меденки с канела",
+      "price": 6.4,
+      "category": "Сладкиш",
+      "weight_g": 160
+    },
+    {
+      "id": 9,
+      "name": "Шоколадови звездички",
+      "price": 7.5,
+      "category": "Сладкиш",
+      "weight_g": 140
+    },
+    {
+      "id": 10,
+      "name": "TEST",
+      "price": 0.0,
+      "category": "Книга",
+      "pages": 999999999999
+    }
+  ],
+  "children": [
+    {
+      "id": 1,
+      "name": "123",
+      "age": 13,
+      "city": "Burgas",
+      "behavior": 0,
+      "wishes": []
+    },
+    {
+      "id": 2,
+      "name": "Елица",
+      "age": 7,
+      "city": "Пловдив",
+      "behavior": 2,
+      "wishes": [
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Никола",
+      "age": 10,
+      "city": "Варна",
+      "behavior": -20,
+      "wishes": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Рая",
+      "age": 5,
+      "city": "Велико Търново",
+      "behavior": 0,
+      "wishes": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Мартин",
+      "age": 12,
+      "city": "Русе",
+      "behavior": 1,
+      "wishes": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Яна",
+      "age": 8,
+      "city": "София",
+      "behavior": -2,
+      "wishes": []
+    }
+  ]
 }
