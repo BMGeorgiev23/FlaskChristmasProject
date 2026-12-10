@@ -21,10 +21,22 @@
                 <tbody>
                     {% for child in children %}
                         <tr>
-                            <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
+                            <td class="child-cell">
+                                <a class="text-link" href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a>
+                                <a class="letter-shortcut" href="{{ url_for('children.letter', child_id=child.id) }}"
+                                   aria-label="Писмо за {{ child.name }}">
+                                    {% if not child.wish_count %}Напиши писмо
+                                    {% elif child.wish_count == 1 %}1 желание
+                                    {% else %}{{ child.wish_count }} желания{% endif %}
+                                </a>
+                            </td>
                             <td>{{ child.age }} г.</td>
                             <td>{{ child.city }}</td>
-                            <td>{% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}</td>
+                            <td>
+                                <span class="child-status {{ 'status-nice' if child.is_nice else 'status-naughty' }}">
+                                    {% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}
+                                </span>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>

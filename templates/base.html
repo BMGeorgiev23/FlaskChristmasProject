@@ -5,34 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Работилницата на Дядо Коледа{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="module" src="{{ url_for('static', filename='navigation.js') }}"></script>
 </head>
 <body>
     <a class="skip-link" href="#content">Към съдържанието</a>
-    <header class="site-header">
-        <div class="container header-content">
+    <div class="page-shell">
+        <header class="site-header">
             <a class="brand" href="{{ url_for('main.index') }}">
                 <span class="brand-mark" aria-hidden="true">✦</span>
-                Коледната работилница
+                <span>Коледната<br class="brand-break"> работилница</span>
             </a>
-            <nav aria-label="Главно меню">
-                <a href="{{ url_for('main.index') }}"
+            <nav class="site-nav" aria-label="Главно меню">
+                <a class="nav-link nav-home" href="{{ url_for('main.index') }}"
                    {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %}>Начало</a>
-                <a href="{{ url_for('gifts.list_gifts') }}"
-                   {% if request.blueprint == 'gifts' %}aria-current="page"{% endif %}>Подаръци</a>
-                <a href="{{ url_for('children.list_children') }}"
-                   {% if request.blueprint == 'children' %}aria-current="page"{% endif %}>Деца</a>
-                <a href="{{ url_for('main.report') }}"
+                <a class="nav-link nav-gifts" href="{{ url_for('gifts.list_gifts') }}"
+                   {% if request.endpoint == 'gifts.list_gifts' %}aria-current="page"
+                   {% elif request.blueprint == 'gifts' %}aria-current="location"{% endif %}>Подаръци</a>
+                <a class="nav-link nav-children" href="{{ url_for('children.list_children') }}"
+                   {% if request.endpoint == 'children.list_children' %}aria-current="page"
+                   {% elif request.blueprint == 'children' %}aria-current="location"{% endif %}>Деца</a>
+                <a class="nav-link nav-report" href="{{ url_for('main.report') }}"
                    {% if request.endpoint == 'main.report' %}aria-current="page"{% endif %}>Отчет</a>
             </nav>
-        </div>
-    </header>
+        </header>
 
-    <main id="content" class="container page-content">
-        {% for category, message in get_flashed_messages(with_categories=true) %}
-            <p class="notice notice-{{ category }}"
-               role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
-        {% endfor %}
-        {% block content %}{% endblock %}
-    </main>
+        <main id="content" class="page-content" tabindex="-1">
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <p class="notice notice-{{ category }}"
+                   role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+            {% endfor %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </body>
 </html>

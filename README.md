@@ -35,10 +35,10 @@ Flask приложение за каталог с подаръци, списък
 Файлът в архива съдържа 5 измислени деца и 8 подаръка. В началния отчет се виждат 15.2 часа и обща стойност 116.4. Отворете Рая, за да покажете избраните ѝ подаръци и възрастовото ограничение за комплекта за строене. Отворете Никола, запишете добро дело и се върнете в отчета, за да покажете как въгленът се заменя с подаръците от писмото му. След рестарт точките и желанията остават записани.
 
 <details>
-<summary>Снимка на началната страница</summary>
+<summary>Илюстрация и шрифтове</summary>
 
-`static/workshop.webp` е оригинална снимка, създадена с вградения ImageGen.
+`static/workshop_drawing.webp` е рисунка с мастило, създадена с вградения ImageGen. [Bona Nova](https://github.com/google/fonts/tree/main/ofl/bonanova) и [Commissioner](https://github.com/google/fonts/tree/main/ofl/commissioner) се зареждат от `static/fonts/`. Лицензите им са приложени в същата папка.
 
-> Use case: photorealistic-natural. Homepage photograph for a Bulgarian school project about Santa's Workshop. An editorial still life at a worn dark pine workbench in a small winter toy workshop. A hand-carved wooden toy horse, one neatly wrapped kraft-paper parcel with a dark red cotton ribbon, a small folded cream envelope with no writing, an evergreen cutting, and a few small wood shavings. Natural soft winter light from one side, subtly grainy 35 mm film look, authentic wood grain and paper, aged pine green, warm ivory, and restrained cranberry red. Compact landscape composition with the main objects centered to allow cropping to nearly square. Carefully observed and unposed, like a photograph in a craft magazine. No people, lettering, branding, watermark, glitter, artificial glow, collage, or digital illustration.
+> Use case: illustration-story. A compact, isolated spot drawing for a Bulgarian Christmas workshop website: a small twine-tied parcel and a blank folded envelope with a single rust-red wax seal, beside a bent sprig of spruce. Render it as a hand-drawn ink-and-pencil illustration in a vintage craft notebook, with dark pine-green lines, visible variation in pen pressure, crosshatching on folds and needles, restrained rust accent on the seal only. Clear silhouettes, loose unruled edges, no photographic texture or pixel grain. Vertical-ish three-quarter arrangement with generous open spaces between the strokes. True transparent background. No text, letters, labels, frame, people, cartoon faces, glitter, shadows on a background, or watermark. Intended as a modest decorative accent beside utilitarian Bulgarian UI text.
 
 </details>

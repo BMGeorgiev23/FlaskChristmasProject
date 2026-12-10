@@ -5,43 +5,48 @@
     <a class="back-link" href="{{ url_for('children.list_children') }}">Към списъка с деца</a>
     <h1>{{ child.name }}</h1>
 
-    <dl class="child-details">
-        <div>
-            <dt>Възраст</dt>
-            <dd>{{ child.age }} г.</dd>
-        </div>
-        <div>
-            <dt>Град</dt>
-            <dd>{{ child.city or '—' }}</dd>
-        </div>
-        <div>
-            <dt>Точки за поведение</dt>
-            <dd>{{ child.behavior }}</dd>
-        </div>
-        <div>
-            <dt>Поведение</dt>
-            <dd>{% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}</dd>
-        </div>
-    </dl>
+    <div class="profile-layout">
+        <section class="profile-behavior" aria-labelledby="behavior-title">
+            <h2 id="behavior-title">Поведение и данни</h2>
+            <dl class="child-details">
+                <div>
+                    <dt>Възраст</dt>
+                    <dd>{{ child.age }} г.</dd>
+                </div>
+                <div>
+                    <dt>Град</dt>
+                    <dd>{{ child.city or '—' }}</dd>
+                </div>
+                <div class="behavior-score">
+                    <dt>Точки за поведение</dt>
+                    <dd>{{ child.behavior }}</dd>
+                </div>
+                <div>
+                    <dt>Поведение</dt>
+                    <dd>{% if child.is_nice %}Добро дете{% else %}Лошо дете{% endif %}</dd>
+                </div>
+            </dl>
 
-    <form class="form-actions" method="post" action="{{ url_for('children.deed', child_id=child.id) }}">
-        <button type="submit" name="type" value="good">Добро дело</button>
-        <button class="button-secondary" type="submit" name="type" value="bad">Лошо дело</button>
-    </form>
+            <form class="form-actions" method="post" action="{{ url_for('children.deed', child_id=child.id) }}">
+                <button type="submit" name="type" value="good">Добро дело</button>
+                <button class="button-secondary" type="submit" name="type" value="bad">Лошо дело</button>
+            </form>
+        </section>
 
-    <section class="wish-list">
-        <div class="wish-list-heading">
-            <h2>Желания</h2>
-            <a class="button-link" href="{{ url_for('children.letter', child_id=child.id) }}">Напиши писмо</a>
-        </div>
-        {% if child.wishes %}
-            <ul>
-                {% for gift in child.wishes %}
-                    <li>{{ gift.describe() }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="empty-state">Все още няма желания.</p>
-        {% endif %}
-    </section>
+        <section class="wish-list">
+            <div class="wish-list-heading">
+                <h2>Желания</h2>
+                <a class="button-link" href="{{ url_for('children.letter', child_id=child.id) }}">Напиши писмо</a>
+            </div>
+            {% if child.wishes %}
+                <ul>
+                    {% for gift in child.wishes %}
+                        <li>{{ gift.describe() }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">Все още няма желания.</p>
+            {% endif %}
+        </section>
+    </div>
 {% endblock %}

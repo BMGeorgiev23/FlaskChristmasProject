@@ -1,6 +1,6 @@
 from secrets import token_hex
 
-from flask import Flask
+from flask import Flask, render_template
 
 from controllers.child_controller import children_bp
 from controllers.gift_controller import gifts_bp
@@ -13,6 +13,11 @@ def create_app():
     app.register_blueprint(main_bp)
     app.register_blueprint(gifts_bp)
     app.register_blueprint(children_bp)
+
+    @app.errorhandler(404)
+    def page_not_found(_error):
+        return render_template("404.html"), 404
+
     return app
 
 

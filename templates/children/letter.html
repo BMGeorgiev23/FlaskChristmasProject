@@ -7,9 +7,11 @@
     <p>За {{ child.name }}</p>
 
     {% if choices %}
-        <form class="record-form" method="post" action="{{ url_for('children.letter', child_id=child.id) }}">
+        <form class="record-form letter-form" method="post" data-wish-limit="{{ child.MAX_WISHES }}"
+              action="{{ url_for('children.letter', child_id=child.id) }}">
             <fieldset class="letter-options">
                 <legend>Избери до {{ child.MAX_WISHES }} подаръка</legend>
+                <p class="letter-count" aria-live="polite" hidden></p>
                 {% for choice in choices %}
                     <label class="letter-choice">
                         <input type="checkbox" name="gift_ids" value="{{ choice.id }}"

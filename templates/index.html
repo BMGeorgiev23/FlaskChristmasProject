@@ -10,17 +10,59 @@
                     До Коледа остават <strong>{{ days_until_christmas }} дни</strong>.
                 {% endif %}
             </p>
-            <h1>Работилницата <span>на Дядо Коледа</span></h1>
-            <p class="welcome-text">Добре дошли! Тук елфите подготвят подаръците за Коледа.</p>
+            <h1>Работилницата <em>на Дядо Коледа</em></h1>
+            <p class="welcome-text">Добре дошли! Прегледай писмата и подготви подаръците за Коледа.</p>
             <div class="form-actions">
                 <a class="button-link" href="{{ url_for('gifts.new_gift') }}">Добави подарък</a>
                 <a class="button-link button-secondary" href="{{ url_for('children.new_child') }}">Добави дете</a>
             </div>
         </div>
 
-        <figure class="welcome-photo">
-            <img src="{{ url_for('static', filename='workshop.webp') }}" width="1200" height="900"
-                 alt="Дървено конче, писмо и опакован подарък върху работна маса">
-        </figure>
+        <img class="welcome-drawing" src="{{ url_for('static', filename='workshop_drawing.webp') }}"
+             width="630" height="640" alt="">
+    </section>
+
+    <section class="workshop-summary" aria-labelledby="summary-title">
+        <div class="section-heading">
+            <h2 id="summary-title">В работилницата</h2>
+            <a class="text-link" href="{{ url_for('main.report') }}">Към отчета <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="workshop-counts">
+            <div>
+                <dt>Подаръци в каталога</dt>
+                <dd>{{ overview.gifts }}</dd>
+            </div>
+            <div>
+                <dt>Записани деца</dt>
+                <dd>{{ overview.children }}</dd>
+            </div>
+            <div>
+                <dt>Деца с желания</dt>
+                <dd>{{ overview.letters }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="letter-queue" aria-labelledby="queue-title">
+        <div class="section-heading">
+            <h2 id="queue-title">Деца без записани желания</h2>
+            <a class="text-link" href="{{ url_for('children.list_children') }}">Към списъка <span aria-hidden="true">→</span></a>
+        </div>
+        {% if overview.pending_letters %}
+            <ul class="queue-rows">
+                {% for child in overview.pending_letters %}
+                    <li>
+                        <a href="{{ url_for('children.letter', child_id=child.id) }}">
+                            <strong>{{ child.name }}</strong>
+                            <span class="queue-action">Напиши писмо <span aria-hidden="true">→</span></span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% elif overview.children %}
+            <p class="empty-state">Всички записани деца имат желания.</p>
+        {% else %}
+            <p class="empty-state">Все още няма записани деца.</p>
+        {% endif %}
     </section>
 {% endblock %}

@@ -35,6 +35,10 @@ class Child:
     def wishes(self):
         return self.__wishes.copy()
 
+    @property
+    def wish_count(self):
+        return len(self.__wishes)
+
     def add_good_deed(self):
         self.__behavior += 1
 
@@ -45,7 +49,7 @@ class Child:
         return self.age >= getattr(gift, "min_age", 0)
 
     def add_wish(self, gift):
-        self._validate_wish(gift, len(self.__wishes))
+        self._validate_wish(gift, self.wish_count)
         self.__wishes.append(gift)
 
     def replace_wishes(self, gifts):

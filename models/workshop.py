@@ -28,6 +28,18 @@ class Workshop:
     def gift_categories(self):
         return list(GIFT_TYPES)
 
+    def overview(self):
+        with self.__lock:
+            without_wishes = [
+                child for child in self.children if not child.wish_count
+            ]
+            return {
+                "children": len(self.children),
+                "gifts": len(self.gifts),
+                "letters": len(self.children) - len(without_wishes),
+                "pending_letters": without_wishes[:3],
+            }
+
     def gift_catalog(self, category=None):
         rows = []
         for gift in self.gifts:
@@ -170,6 +182,7 @@ class Workshop:
             "nice": nice,
             "naughty": naughty,
             "gifts_by_child": gifts_by_child,
+            "total_gifts": len(assigned_gifts),
             "total_hours": total_hours,
             "total_price": total_price,
             "by_category": by_category,

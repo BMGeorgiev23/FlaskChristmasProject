@@ -4,40 +4,47 @@
 {% block content %}
     <h1>Отчет на работилницата</h1>
 
-    <div class="report-overview">
-        <dl class="report-totals">
-            <div>
-                <dt>Общо време за изработка</dt>
-                <dd>{{ report.total_hours }} ч.</dd>
-            </div>
-            <div>
-                <dt>Обща стойност</dt>
-                <dd>{{ report.total_price }}</dd>
-            </div>
-        </dl>
+    <dl class="report-totals">
+        <div>
+            <dt>Общо време за изработка</dt>
+            <dd>{{ report.total_hours }} ч.</dd>
+        </div>
+        <div>
+            <dt>Обща стойност</dt>
+            <dd>{{ report.total_price }}</dd>
+        </div>
+        <div>
+            <dt>Подаръци за изработка</dt>
+            <dd>{{ report.total_gifts }}</dd>
+        </div>
+    </dl>
 
-        <section class="report-section">
-            <h2>Подаръци по вид</h2>
-            <div class="table-scroll">
-                <table>
-                    <thead>
+    <section class="report-section">
+        <h2>Подаръци по вид</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Вид</th>
+                        <th scope="col">Брой</th>
+                        <th scope="col">Дял от общия брой</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category, count in report.by_category.items() %}
                         <tr>
-                            <th scope="col">Вид</th>
-                            <th scope="col">Брой</th>
+                            <td>{{ category }}</td>
+                            <td>{{ count }}</td>
+                            <td class="report-meter">
+                                <meter min="0" max="{{ report.total_gifts or 1 }}" value="{{ count }}"
+                                       aria-label="{{ category }}: {{ count }} от {{ report.total_gifts }} подаръка"></meter>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        {% for category, count in report.by_category.items() %}
-                            <tr>
-                                <td>{{ category }}</td>
-                                <td>{{ count }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
     <div class="report-groups">
         {% for heading, children in [('Добри деца', report.nice), ('Лоши деца', report.naughty)] %}

@@ -18,6 +18,9 @@
             {% endfor %}
         </select>
         <button type="submit">Филтрирай</button>
+        {% if selected_category %}
+            <a class="text-link" href="{{ url_for('gifts.list_gifts') }}">Изчисти филтъра</a>
+        {% endif %}
     </form>
 
     {% if gifts %}
@@ -35,7 +38,7 @@
                     {% for gift in gifts %}
                         <tr>
                             <td>{{ gift.name }}</td>
-                            <td>{{ gift.category }}</td>
+                            <td><span class="gift-kind">{{ gift.category }}</span></td>
                             <td>{{ gift.price }}</td>
                             <td>{{ gift.production_hours }}</td>
                         </tr>
